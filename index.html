@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>Love Story 💕</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      background: linear-gradient(135deg, #ffe6f0, #ff99cc);
+      font-family: 'Cairo', sans-serif;
+      color: #e6005c;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+    .container {
+      max-width: 700px;
+      margin: auto;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+    input, button {
+      padding: 10px;
+      margin: 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    button {
+      background: #ff4d88;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #e6005c;
+    }
+    h2 {
+      color: #e6005c;
+    }
+    #loveContent {
+      display: none;
+      margin-top: 20px;
+    }
+    img {
+      margin-top: 20px;
+      max-width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+      display: block;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1.5s ease, transform 1.5s ease;
+    }
+    img.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* قلوب متحركة */
+    .heart {
+      position: fixed;
+      color: #ff3366;
+      font-size: 24px;
+      animation: float 6s infinite;
+      z-index: 1;
+    }
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- قلوب متحركة -->
+  <div class="heart" style="left:10%; animation-delay:0s;">❤️</div>
+  <div class="heart" style="left:30%; animation-delay:2s;">💖</div>
+  <div class="heart" style="left:50%; animation-delay:4s;">💕</div>
+  <div class="heart" style="left:70%; animation-delay:1s;">💞</div>
+  <div class="heart" style="left:90%; animation-delay:3s;">💓</div>
+
+  <!-- صفحة كلمة السر -->
+  <div class="container" id="loginPage">
+    <h2>حلم حياتي وامنيتي فيكي بعشقك❤️</h2>
+    <input type="password" id="pass" placeholder="أدخل كلمة السر...">
+    <button onclick="checkPass()">Unlock 🔒</button>
+    <p id="message"></p>
+  </div>
+
+  <!-- المحتوى الرومانسي -->
+  <div class="container" id="loveContent">
+    <h1>❤️ عيد حب سعيد ❤️</h1>
+    <p>
+      ميمو يا نور عيني حبيبتي عيد حب سعيد على حب غير حياتي وعلى قلب لما دخل قلبي حسسني ان الدنيا بقت اهدى واجمل  
+      انتي مش بس حبيبتي انتي الامان والدفا والراحه وكل مره بتبصيلي فيها بحس اني عايز العمر كله يعدي وانا ماسك ايدك  
+      بحبك حب يخوفني من جماله حب يخليني بغير عليكي من الدنيا كلها  
+      بحب ضحكتك لما تطلع من قلبك وصوتك لما يناديني واسمي في بوقك يبقى له طعم تاني  
+      انا معاكي مش محتاج اثبت حاجه غير اني اختارك كل يوم وان قلبي ليكي وبس  
+      في عيد الحب ده بحبك بطريقه اكبر من الكلام وبوعدك افضل احبك بنفس الشغف ونفس الدفا مهما عدى وقت او اتغيرت ظروف  
+      كل عيد حب وانتي نبض قلبي وحكايتي الحلوه وحلمي اللي بتمنى ما يصحاش ❤️
+    </p>
+
+    <!-- صورك -->
+    <img src="photo1.jpeg" alt="Love Image 1">
+    <img src="photo2.jpeg" alt="Love Image 2">
+    <img src="photo3.jpeg" alt="Love Image 3">
+    <img src="photo4.jpeg" alt="Love Image 4">
+    <img src="photo5.jpeg" alt="Love Image 5">
+    <img src="photo6.jpeg" alt="Love Image 6">
+
+    <!-- موسيقى رومانسية -->
+    <audio autoplay loop>
+      <source src="music.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <script>
+    function checkPass() {
+      const pass = document.getElementById('pass').value;
+      if (pass === "27/1/2023") {
+        document.getElementById('loginPage').style.display = "none";
+        document.getElementById('loveContent').style.display = "block";
+
+        // إضافة تأثير Fade للصور عند ظهورها
+        const images = document.querySelectorAll('#loveContent img');
+        images.forEach((img, index) => {
+          setTimeout(() => {
+            img.classList.add('show');
+          }, index * 800); // كل صورة تظهر بعد 0.8 ثانية من اللي قبلها
+        });
+      } else {
+        document.getElementById('message').innerText = "❌ كلمة السر غلط!";
+      }
+    }
+  </script>
+</body>
+</html>
